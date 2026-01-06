@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { processFile, detectEncoding } from './file-processor';
+import { processFile } from './file-processor';
 import iconv from 'iconv-lite';
 
 describe('File Processor', () => {

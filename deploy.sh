@@ -30,8 +30,6 @@ fi
 # Check if remote exists
 if ! git remote | grep -q origin; then
   echo "🔗 Adding remote origin..."
-  # Note: User needs to ensure this repo exists or let git create it if using gh cli, 
-  # but here we just add the remote.
   git remote add origin https://github.com/LGXfufile/encoder-pro.git
 fi
 
@@ -45,9 +43,17 @@ fi
 
 # Push
 echo "🚀 Pushing to main..."
-# We use || true to not fail the script if push fails due to auth, 
-# but user requested "fail if lint/test fails", which is handled by set -e.
-# Push failure is a deployment failure, so let it fail.
-git push -u origin main
-
-echo "🎉 Deployment sequence finished!"
+if git push -u origin main; then
+    echo "🎉 Deployment sequence finished!"
+    echo "Next steps:"
+    echo "1. Go to https://vercel.com/401040990-qqcoms-projects"
+    echo "2. Click 'Add New Project' -> 'Import' from GitHub"
+    echo "3. Select 'encoder-pro'"
+else
+    echo "❌ Push failed. Likely due to authentication or missing repository."
+    echo "Action Required:"
+    echo "1. Create repo 'encoder-pro' at https://github.com/new"
+    echo "2. Run 'gh auth login' OR ensure you have SSH keys/tokens set up."
+    echo "3. Run ./deploy.sh again."
+    exit 1
+fi
